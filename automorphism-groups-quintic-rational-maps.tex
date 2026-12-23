@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage{graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title{Full automorphism groups of non-polynomial quintic rational maps}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify all finite subgroups of $\PGL_2(\mathbb{C})$ that occur as the full complex automorphism group $\Aut(f)$ of a non-polynomial degree-five rational map $f \colon \PP^1 \to \PP^1$ defined over $\mathbb{Q}$. The realized groups are precisely $C_1, C_2, C_3, C_4, C_5, D_2, D_3, D_4, D_6,$ and $S_4$, where $D_n$ denotes the dihedral group of order $2n$. Using local degree congruences on rotation-fixed fibers, fixed-point divisor orbit counts, and fixed-point multiplier rigidity in the tetrahedral case, we show that no other finite complex M\"obius group can occur even over $\mathbb{C}$, ruling out $C_6$, $D_5$, $A_4$, and $A_5$ as full automorphism groups. We then construct ten explicit degree-five rational maps over $\mathbb{Q}$ with nonzero fixed-point multipliers---hence not conjugate to polynomials over $\mathbb{C}$---realizing each of the ten groups.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} Primary 37P05; Secondary 37P45, 14H37.\\
+\noindent\textbf{Keywords:} Arithmetic dynamics, rational maps, automorphism groups, moduli space, quintic maps, fixed-point multipliers.
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{nt:map_s1}A degree-five rational map \(f\colon \PP^1\to\PP^1\) over \(\mathbb{Q}\) is a quotient of coprime polynomials \(P,Q\in\mathbb{Q}[z]\) with \(\max(\deg P,\deg Q)=5\), viewed as an endomorphism of the projective line \(\PP^1\). \leavevmode\phantomsection\label{nt:nonpoly_s1}We call \(f\) \emph{non-polynomial} if no fractional linear transformation \(M\in\PGL_2(\overline{\mathbb{Q}})\) conjugates \(f\) to a polynomial (equivalently, no \(M\in\PGL_2(\mathbb{C})\) conjugates \(f\) to a polynomial, since a polynomial of degree five has a totally ramified fixed point of multiplier zero, a condition invariant under all \(\PGL_2(\mathbb{C})\)-conjugacies). We study the full complex automorphism group
+\[
+  \leavevmode\phantomsection\label{nt:aut_s1}\Aut(f) = \{M\in\PGL_2(\mathbb{C}) : M\circ f = f\circ M\}.
+\]
+
+The possible full automorphism groups over \(\mathbb{Q}\) are known for polynomials of all degrees~\cite{fn} and for non-polynomial rational maps of degree \(2\)~\cite{milnor} and of degrees \(3\) and \(4\)~\cite{ghjsx}. In the Dynabase project~\cite{hutz}, Table~8 lists the classification of full automorphism groups of non-polynomial degree-five rational maps over \(\mathbb{Q}\) as open, while Table~6 records degree-five non-polynomial realizations of \(D_6\) and \(S_4\). Miasnikov, Stout, and Williams~\cite{msw} classified which finite subgroups of \(\PGL_2(\mathbb{C})\) occur as \emph{subgroups} of \(\Aut(f)\) in degree \(d\) and determined the dimensions of the corresponding automorphism loci in the \leavevmode\phantomsection\label{nt:Md_s1}moduli space \(\mathcal{M}_d\), including the dihedral loci and the platonic loci; in particular, in degree \(5\) they identified the tetrahedral and octahedral loci as a single point represented by \((z^5-5z)/(1-5z^4)\). Passing from subgroup containment to \emph{exact} full automorphism groups realized over \(\mathbb{Q}\) outside the polynomial conjugacy classes is the subject of the following theorem.
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{nt:grps_s1}The finite groups occurring as the full complex automorphism group \(\Aut(f)\) for non-polynomial degree-five rational maps \(f\) defined over \(\mathbb{Q}\) are precisely
+\[
+  C_1,\ C_2,\ C_3,\ C_4,\ C_5,\ D_2,\ D_3,\ D_4,\ D_6,\ S_4,
+\]
+where \(C_n\) is the cyclic group of order \(n\) and \(D_n\) is the dihedral group of order \(2n\) (so \(D_2\cong C_2\times C_2\) and \(D_3\cong S_3\)). Moreover, the same list of ten groups is the exact set of full automorphism groups of degree-five rational maps over \(\mathbb{C}\) outside the polynomial conjugacy classes.
+\end{theorem}
+
+The paper is organized as follows. In \cref{sec:complex} we establish the complex upper bounds, proving finiteness directly and ruling out every element order outside \(\{1,2,3,4,5,6\}\) as well as full groups \(C_6\), \(D_5\), \(A_4\), and \(A_5\). In \cref{sec:rational} we exhibit ten explicit degree-five rational maps over \(\mathbb{Q}\), compute their complete fixed-point multiplier spectra, verify that none is conjugate to a polynomial, and determine their exact full automorphism groups.
+
+\section{Restrictions over the complex numbers}\label{sec:complex}
+
+For any rational map \(f\colon\PP^1\to\PP^1\) of \leavevmode\phantomsection\label{nt:d_s2}degree \(d\ge 2\), the automorphism group \(\Aut(f)\) is finite (see~\cite{fmv}). For degree five, finiteness also follows elementarily: at each fixed point of \(f\) with multiplier \(1\), the first nonidentity term of the local power series of \(f^{\circ p}\) has the same degree with coefficient multiplied by \(p\). \leavevmode\phantomsection\label{nt:p_s2}Choosing a prime \(p>2\) larger than the multiplicative orders of all fixed-point multipliers that are nontrivial roots of unity ensures that the fixed-point multiplicities of \(f^{\circ p}\) at the fixed points of \(f\) equal those of \(f\); since the fixed-point divisor of \(f^{\circ p}\) has degree \(5^p+1 > 6\), \(f\) has a point of exact period \(p\), and \(\Aut(f)\) acts faithfully by permutations on the finite set of fixed points of \(f^{\circ p}\) (which has size at least three).
+
+By the classical classification of finite subgroups of \(\PGL_2(\mathbb{C})\) (see~\cite{sil}), every finite subgroup is isomorphic to a cyclic group \(C_n\), a dihedral group \(D_n\), or one of the platonic rotation groups \(A_4\), \(S_4\), and \(A_5\). Every finite subgroup fixing a point of \(\PP^1\) is cyclic: moving that point to \(\infty\) realizes the group as a finite group of \leavevmode\phantomsection\label{nt:ab_s2}affine transformations \(z\mapsto \alpha z+\beta\), which fixes the average of the orbit of \(0\), and translating that average to \(0\) conjugates the group into a finite group of scalings. Hence every point stabilizer in a finite subgroup of \(\PGL_2(\mathbb{C})\) is cyclic.
+
+\begin{lemma}\label{lem:orders}
+Let \(f\colon\PP^1\to\PP^1\) be a degree-five complex rational map. Every nonidentity element of \(\Aut(f)\) has order in \(\{2,3,4,5,6\}\). If \(\Aut(f)\) contains an element of order \(6\), then \(f\) is conjugate over \(\mathbb{C}\) to \(1/z^5\) and \(\Aut(f)\cong D_6\). The group \(D_5\) cannot embed in \(\Aut(f)\).
+\end{lemma}
+
+\begin{proof}
+Let \(M\in\Aut(f)\) have order \(n>1\). \leavevmode\phantomsection\label{nt:zeta_s2}Choose projective coordinates on \(\PP^1\) in which \(M(z)=\zeta_n z\), where \(\zeta_n\) is a primitive \(n\)-th root of unity, and put \leavevmode\phantomsection\label{nt:B_s2}\(B=\{0,\infty\}\). Since \(M\) commutes with \(f\), we have \(f(B)\subseteq B\). \leavevmode\phantomsection\label{nt:w_s2}In the local coordinate \(z\) at \(0\) and \(w=1/z\) at \(\infty\), the rotation \(M\) acts as \(z\mapsto \zeta_n z\) and \(w\mapsto \zeta_n^{-1} w\), respectively. Equivariance of the leading nonzero term of the local expansion of \(f\) at a point \(x\in B\) shows that the local degree of \(f\) at \(x\) is congruent to \(1\pmod n\) if \(f(x)=x\), and congruent to \(-1\pmod n\) if \(f(x)\) is the other point of \(B\).
+
+For either point of \(B\), the preimages outside \(B\) partition into free \(\langle M\rangle\)-orbits of size \(n\), and the local degree of \(f\) is constant along each orbit. Summing local degrees over a fiber of a point in \(B\) yields
+\[
+  5 \equiv
+  \begin{cases}
+    1 & \text{if } f(0)=0 \text{ and } f(\infty)=\infty,\\
+    -1 & \text{if } f(0)=\infty \text{ and } f(\infty)=0,\\
+    0 & \text{if } f(0)=f(\infty)
+  \end{cases}
+  \pmod n,
+\]
+where in the third case we count the fiber over the point of \(B\setminus f(B)\), which contains no point of \(B\). Thus \(n\) divides \(4\), \(6\), or \(5\), so \(n\in\{2,3,4,5,6\}\).
+
+When \(n=6\), the points \(0\) and \(\infty\) must be exchanged, and each has local degree at least \(5\); since \(\deg f=5\), both local degrees equal \(5\). Hence \leavevmode\phantomsection\label{nt:a_s2}\(f(z)=a/z^5\) for some \(a\in\mathbb{C}^\times\), and scaling conjugates \(f\) to \(1/z^5\). The only critical points of \(1/z^5\) are \(0\) and \(\infty\), so every automorphism of \(1/z^5\) preserves \(B\) and has the form \leavevmode\phantomsection\label{nt:k_s2}\(z\mapsto kz\) or \(z\mapsto k/z\) with \(k\in\mathbb{C}^\times\). Direct substitution shows that both forms commute with \(1/z^5\) if and only if \(k^6=1\), giving \(\Aut(1/z^5)\cong D_6\).
+
+When \(n=5\), we have \(f(0)=f(\infty)\). In any subgroup \(D_5\subseteq\Aut(f)\), a reflection normalizes \(\langle M\rangle\) and conjugates \(M\) to \(M^{-1}\); since any M\"obius transformation fixing both \(0\) and \(\infty\) is a scaling and commutes with \(M\), the reflection must swap \(0\) and \(\infty\). However, an exchange of \(B\) cannot commute with a constant map \(B\to B\), ruling out \(D_5\).
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:hom_s2}Write \(f([X:Y])=[P_h(X,Y):Q_h(X,Y)]\) in homogeneous coordinates \([X:Y]\) on \(\PP^1\), where \(P_h,Q_h\) are coprime homogeneous polynomials of degree \(5\). The fixed-point divisor of \(f\) is cut out by the nonzero degree-six homogeneous form \(YP_h(X,Y)-XQ_h(X,Y)\), and its multiplicities are preserved by \(\Aut(f)\). In \(A_5\), every cyclic subgroup has order at most \(5\), so every \(A_5\)-orbit on \(\PP^1\) has size at least \(60/5=12\). Because the fixed-point divisor is nonempty of degree \(6\), the group \(A_5\) cannot embed in \(\Aut(f)\).
+
+\leavevmode\phantomsection\label{nt:mult_s2}Recall that at a finite fixed point \(a\in\mathbb{C}\) of \(f=P/Q\), the \emph{fixed-point multiplier} is \(\lambda=f'(a)\); at a fixed point \(\infty\), the multiplier is \(g'(0)\) where \(g(w)=1/f(1/w)\). Conjugacy in \(\PGL_2(\mathbb{C})\) preserves fixed-point multiplicities and multipliers, so \(\Aut(f)\) permutes each \emph{multiplier class} (the set of fixed points sharing a given multiplier).
+
+\begin{lemma}\label{lem:tetrahedral}
+Let \(f\colon\PP^1\to\PP^1\) be a degree-five complex rational map whose automorphism group contains a subgroup isomorphic to \(A_4\). Then \(f\) is conjugate over \(\mathbb{C}\) to
+\[
+  \leavevmode\phantomsection\label{nt:s_s2}s(z) = \frac{z^5-5z}{1-5z^4},
+\]
+whose full complex automorphism group is isomorphic to \(S_4\).
+\end{lemma}
+
+\begin{proof}
+We give a self-contained fixed-point proof of the degree-five uniqueness observed in~\cite{msw}. Let \(V_4\trianglelefteq A_4\) be the normal Klein four subgroup. Conjugate one nonidentity involution of \(V_4\) to \(z\mapsto -z\); a second commuting involution preserves its fixed set \(\{0,\infty\}\) and cannot be a nonidentity scaling (since \(z\mapsto -z\) is the unique scaling of order two), so it has the form \(z\mapsto k/z\) (\(k\ne 0\)), and a scaling normalizes it to \(z\mapsto 1/z\). The three involutions \(z\mapsto -z\), \(z\mapsto 1/z\), and \(z\mapsto -1/z\) have fixed points forming
+\[
+  \leavevmode\phantomsection\label{nt:E_s2}E = \{0,\infty,1,-1,i,-i\}.
+\]
+Since \(V_4\) is normal in \(A_4\), the set \(E\) is \(A_4\)-invariant. Every point of \(E\) has cyclic stabilizer of order \(2\) in \(A_4\) (as \(A_4\) has no cyclic subgroup of order \(4\) or \(6\)), so \(E\) is a single \(A_4\)-orbit of size \(6\), and every other \(A_4\)-orbit on \(\PP^1\) has size \(4\) or \(12\). The only way to express the degree-\(6\) fixed-point divisor of \(f\) as a positive integer combination of orbit sizes is as \(E\) with multiplicity \(1\) at every point. Thus all six fixed points of \(f\) are simple and share a common multiplier \(\lambda\in\mathbb{C}\setminus\{1\}\) by transitivity.
+
+A degree-five rational map with six simple fixed points including \(\infty\) is uniquely determined by those fixed points and their multipliers. Indeed, write \leavevmode\phantomsection\label{nt:W_s2}\(W(z)=P(z)-zQ(z)\) scaled so that \(W\) is monic. Since \(\infty\) is a simple fixed point, \(\deg W=5\), \(\deg P=5\), and \(\deg Q\le 4\). \leavevmode\phantomsection\label{nt:aj_s2}Let \(a_1,\ldots,a_5\in\mathbb{C}\) be the finite fixed points with multipliers \(\lambda_1,\ldots,\lambda_5\). Because \(f'(a_j)=1+W'(a_j)/Q(a_j)=\lambda_j\) with \(\lambda_j\ne 1\) and \(Q(a_j)\ne 0\) by coprimality, partial fraction decomposition gives
+\[
+  \frac{1}{f(z)-z} = \frac{Q(z)}{W(z)} = \sum_{j=1}^{5}\frac{1}{(\lambda_j-1)(z-a_j)}.
+\]
+\leavevmode\phantomsection\label{nt:q4_s2}Let \(q_4\) be the coefficient of \(z^4\) in \(Q(z)\). Comparing coefficients of \(z^{-1}\) as \(z\to\infty\) gives \(q_4=\sum_{j=1}^{5}(\lambda_j-1)^{-1}\). Since \(P=W+zQ\) has leading coefficient \(1+q_4\ne 0\), the multiplier of \(f\) at \(\infty\) is \(\lambda_\infty = q_4/(1+q_4)\), so \(q_4=\lambda_\infty/(1-\lambda_\infty)\). When all six multipliers equal \(\lambda\), we obtain
+\[
+  \frac{5}{\lambda-1} = q_4 = \frac{\lambda}{1-\lambda},
+\]
+which forces \(\lambda=-5\). (In general degree \(d\), the same identity yields \(\lambda=-d\), matching the holomorphic fixed-point formula \(\sum_{j=1}^{d+1}(1-\lambda_j)^{-1}=1\)~\cite[Theorem~1.14]{sil07}.)
+
+Direct evaluation shows that \(s(z)=(z^5-5z)/(1-5z^4)\) has fixed set \(E\) and multiplier \(-5\) at every point of \(E\). By the uniqueness just proved, \(f\) is conjugate to \(s\), and every M\"obius transformation preserving \(E\) commutes with \(s\). In particular, \(z\mapsto iz\) and \(z\mapsto (z+1)/(z-1)\) preserve \(E\) and therefore lie in \(\Aut(s)\). The subgroup they generate acts transitively on \(E\) (as \(z\mapsto (z+1)/(z-1)\) maps \(0\mapsto -1\) and \(1\mapsto\infty\), while \(z\mapsto iz\) cycles \(\{1,i,-1,-i\}\)) and contains a stabilizer of order at least \(4\) at \(0\), so \(|\Aut(s)|\ge 24\). By the finite subgroup classification, \cref{lem:orders}, and the exclusion of \(A_5\), the only possible group of order at least \(24\) is \(S_4\). Hence \(\Aut(s)\cong S_4\).
+\end{proof}
+
+Combining the classical classification of finite subgroups of \(\PGL_2(\mathbb{C})\) with \cref{lem:orders}, the exclusion of \(A_5\), and \cref{lem:tetrahedral} shows that every degree-five complex rational map has full automorphism group in the list
+\[
+  \{C_1,\ C_2,\ C_3,\ C_4,\ C_5,\ D_2,\ D_3,\ D_4,\ D_6,\ S_4\}.
+\]
+In particular, \(C_6\) and \(A_4\) cannot occur as \emph{full} automorphism groups even though they occur as subgroups of \(D_6\) and \(S_4\), respectively.
+
+\section{Rational realizations}\label{sec:rational}
+
+To complete the proof of \cref{thm:main}, we exhibit ten explicit degree-five rational maps defined over \(\mathbb{Q}\), one for each of the ten candidate groups, and determine their exact full complex automorphism groups.
+
+\leavevmode\phantomsection\label{nt:W0_s3}Set \(W_0(z)=z(z^2-1)(z^2-4)\). In \cref{tab:witnesses}, a finite fixed-point entry of the form \leavevmode\phantomsection\label{nt:mb_s3}\(z^m=b:\lambda\) assigns the multiplier \(\lambda\) to every complex root of \(z^m=b\); all other finite entries list individual points followed by their multipliers, and the final column lists the multiplier at \(\infty\) whenever \(\infty\) is fixed.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.60}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Group & \(f(z)\) & Finite fixed points and multipliers & \(\infty\) \\
+\midrule
+\(C_1\) & \(z+\dfrac{W_0(z)}{z^4+z+1}\) &
+\(0:5,\ 1:-1,\ -1:-5,\ 2:43/19,\ -2:13/5\) & \(1/2\) \\
+\addlinespace[6pt]
+\(C_2\) & \(z+\dfrac{W_0(z)}{z^4+1}\) &
+\(0:5,\ \pm 1:-2,\ \pm 2:41/17\) & \(1/2\) \\
+\addlinespace[6pt]
+\(C_3\) & \(\dfrac{5z^3-3}{z^2(z^3+1)}\) &
+\(z^3=1:4,\ z^3=3:-1/2\) & moves \\
+\addlinespace[6pt]
+\(C_4\) & \(\dfrac{z(2z^4+1)}{z^4+3}\) &
+\(0:1/3,\ z^4=2:13/5\) & \(1/2\) \\
+\addlinespace[6pt]
+\(C_5\) & \(\dfrac{z}{z^5+2}\) &
+\(0:1/2,\ z^5=-1:6\) & moves \\
+\addlinespace[6pt]
+\(D_2\) & \(\dfrac{z(2z^4+z^2+1)}{z^4+z^2+2}\) &
+\(0:1/2,\ \pm 1:2,\ \pm i:3\) & \(1/2\) \\
+\addlinespace[6pt]
+\(D_3\) & \(\dfrac{z^3+2}{z^2(2z^3+1)}\) &
+\(z^3=1:-3,\ z^3=-1:-11\) & moves \\
+\addlinespace[6pt]
+\(D_4\) & \(\dfrac{z(2z^4+1)}{z^4+2}\) &
+\(0:1/2,\ z^4=1:7/3\) & \(1/2\) \\
+\addlinespace[6pt]
+\(D_6\) & \(\dfrac{1}{z^5}\) &
+\(z^6=1:-5\) & moves \\
+\addlinespace[6pt]
+\(S_4\) & \(\dfrac{z^5-5z}{1-5z^4}\) &
+\(0:-5,\ z^4=1:-5\) & \(-5\) \\
+\bottomrule
+\end{tabular}
+\caption{Explicit non-polynomial degree-five rational maps over \(\mathbb{Q}\) realizing all ten full complex automorphism groups.}\label{tab:witnesses}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{julia_grid.png}
+\caption{An illustration of the ten maps of \cref{tab:witnesses}; it plays no part in any proof. Top row, from left to right, the maps listed there for \(C_1,C_2,C_3,C_4,C_5\); bottom row, those for \(D_2,D_3,D_4,D_6,S_4\). Each panel shows, on a grid of \(400\times400\) pixels, a square in the \(z\)-plane with centre \(0\) and sides parallel to the axes; its half-width is \(2.1\) for \(C_1\) and \(C_2\), \(3\) for \(C_3\), and \(1.8\) for the other seven maps. For each map \(4000\) random backward orbits are computed: each starts at a random point, which is then replaced repeatedly by one of its five preimages, chosen uniformly; the first \(40\) preimages are discarded and the next \(110\) are plotted. Pixels containing a plotted point are dark blue, or nearly black where the points are more crowded, and they approximate the part of the Julia set in the square. In the panels for \(C_4,C_5,D_2,D_3,D_4,D_6\), where this set is thin or sparse, each such pixel is widened to a block of \(3\times3\) pixels. Every other pixel is shaded according to the number of forward iterates of its centre taken until the orbit first comes within \(0.002\) of one of the six points preceding it, distances being straight-line distances on the Riemann sphere of diameter one. This happens within \(90\) iterates at every pixel, and the shades repeat with period \(8\) in the number of iterates.}\label{fig:julia}
+\end{figure}
+
+\begin{proposition}\label{prop:witnesses}
+Each map \(f(z)\) in \cref{tab:witnesses} is a non-polynomial degree-five rational map over \(\mathbb{Q}\) whose full complex automorphism group \(\Aut(f)\) is isomorphic to the group listed in the first column.
+\end{proposition}
+
+\begin{proof}
+Writing each expression over the displayed denominator yields polynomials \(P,Q\in\mathbb{Q}[z]\) with \(\max(\deg P,\deg Q)=5\). For every row, \(P(z)-zQ(z)\) factors over \(\mathbb{Q}\) precisely as indicated by the finite fixed points in \cref{tab:witnesses}:
+\begin{itemize}
+\item For \(C_1\) and \(C_2\), \(P-zQ=W_0(z)=z(z^2-1)(z^2-4)\) and \(\infty\) is fixed.
+\item For \(C_3\), \(P-zQ=-(z^3-1)(z^3-3)\); for \(D_3\), \(P-zQ=-2(z^3-1)(z^3+1)\).
+\item For \(C_4\), \(P-zQ=z(z^4-2)\); for \(D_4\), \(P-zQ=z(z^4-1)\); for \(D_2\), \(P-zQ=z(z^2-1)(z^2+1)\); for \(S_4\), \(P-zQ=6z(z^4-1)\); and in each of these four rows \(\infty\) is fixed.
+\item For \(C_5\), \(P-zQ=-z(z^5+1)\); for \(D_6\), \(P-zQ=-(z^6-1)\).
+\end{itemize}
+A common finite root of \(P\) and \(Q\) would be a root of \(P-zQ\); substituting each root of \(P-zQ\) into \(Q\) gives a nonzero value in every row, so \(P\) and \(Q\) are coprime and \(\deg f=5\). At every finite fixed point \(a\), the multiplier is \(1+(P-zQ)'(a)/Q(a)\); whenever \(\infty\) is fixed, \(\deg P=5\) and the multiplier at \(\infty\) is the ratio of the \(z^4\)-coefficient of \(Q\) to the \(z^5\)-coefficient of \(P\). Direct evaluation reproduces every multiplier listed in \cref{tab:witnesses}. In all ten rows there are six simple fixed points and every multiplier is nonzero. Since a degree-five polynomial has a fixed point of multiplier zero at \(\infty\), none of the ten maps is conjugate to a polynomial even over \(\mathbb{C}\).
+
+We now determine \(\Aut(f)\) row by row, using that every \(M\in\Aut(f)\) preserves fixed-point multipliers and that a M\"obius transformation fixing three distinct points is the identity.
+
+\emph{Case \(C_1\).} All six fixed-point multipliers are pairwise distinct, so every \(M\in\Aut(f)\) fixes all six points and hence \(M=\mathrm{id}\).
+
+\emph{Cases \(C_2\) and \(C_4\).} In each row, \(0\) and \(\infty\) have distinct singleton multipliers, so every \(M\in\Aut(f)\) fixes both \(0\) and \(\infty\) and is therefore a scaling \(z\mapsto kz\). Preserving the multiplier class \(\{\pm 1\}\) (in \(C_2\)) or \(\{z:z^4=2\}\) (in \(C_4\)) forces \(k^2=1\) or \(k^4=1\), respectively. Direct substitution verifies that all \(2\) or \(4\) scalings commute with \(f\), giving \(\Aut(f)\cong C_2\) or \(C_4\).
+
+\emph{Cases \(C_3\) and \(D_3\).} In both rows, the multiplier class \(\{z:z^3=1\}\) has size \(3\), so \(\Aut(f)\) acts faithfully on it (a M\"obius map fixing all three points is the identity) and therefore embeds in \(S_3\). Scaling by \(\zeta_3\) commutes with \(f\) in both rows, giving a subgroup \(C_3\). For \(C_3\), if \(\Aut(f)\) were strictly larger, it would equal \(S_3\) and contain an involution conjugating \(z\mapsto\zeta_3 z\) to its inverse. Such an involution swaps \(0\) and \(\infty\), hence has the form \(z\mapsto k/z\) with \(k\in\mathbb{C}^\times\). Preserving the two three-point multiplier classes \(z^3=1\) and \(z^3=3\) would require both \(k^3=1\) and \(k^3=9\), a contradiction. Thus \(\Aut(f)\cong C_3\). For \(D_3\), direct substitution shows \(f(1/z)=1/f(z)\), so \(z\mapsto 1/z\) commutes with \(f\) and generates \(D_3\cong S_3\) together with \(z\mapsto\zeta_3 z\).
+
+\emph{Case \(C_5\).} The singleton multiplier \(1/2\) forces every \(M\in\Aut(f)\) to fix \(0\). Because \(f^{-1}(0)=\{0,\infty\}\) (in the coordinate \(w=1/z\) at \(\infty\), the map is \(w^4/(1+2w^5)\), sending \(w=0\) to \(0\)), every \(M\in\Aut(f)\) also fixes \(\infty\) and is a scaling \(z\mapsto kz\). Preserving the fixed-point class \(\{z:z^5=-1\}\) forces \(k^5=1\), and every fifth root of unity commutes with \(z/(z^5+2)\), giving \(\Aut(f)\cong C_5\).
+
+\emph{Cases \(D_2\) and \(D_4\).} In both rows, the multiplier class of \(1/2\) is precisely \(\{0,\infty\}\), so every \(M\in\Aut(f)\) preserves \(\{0,\infty\}\) and has the form \(z\mapsto kz\) or \(z\mapsto k/z\). Preserving the multiplier class containing \(1\) (namely \(\{\pm 1\}\) for \(D_2\) and \(\{z:z^4=1\}\) for \(D_4\)) forces \(k^2=1\) or \(k^4=1\), respectively. Both the allowed scalings and inversion \(z\mapsto 1/z\) satisfy \(M\circ f=f\circ M\) by inspection (using \(f(1/z)=1/f(z)\)), giving \(\Aut(f)\cong D_2\) and \(\Aut(f)\cong D_4\).
+
+\emph{Cases \(D_6\) and \(S_4\).} By \cref{lem:orders} and \cref{lem:tetrahedral}, the maps \(1/z^5\) and \((z^5-5z)/(1-5z^4)\) have full complex automorphism groups \(D_6\) and \(S_4\), respectively.
+\end{proof}
+
+Combining \cref{sec:complex} with \cref{prop:witnesses} completes the proof of \cref{thm:main}.
+
+The Julia sets of the ten maps are drawn in \cref{fig:julia}.
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item What is the complete list of full complex automorphism groups \(\Aut(f)\) realized by non-polynomial rational maps \(f\colon\PP^1\to\PP^1\) over \(\mathbb{Q}\) in degree \(d=6\) (also listed as open in~\cite[Table~8]{hutz})? The congruences in \cref{lem:orders} become \(6\equiv 1,-1,0\pmod n\) and the fixed-point divisor has degree seven, so the orbit counts must be redone and new maps over \(\mathbb{Q}\) found.
+\item For each of the ten groups in \cref{thm:main}, what is the exact set of rational preperiodic graph structures realized by non-polynomial degree-five maps over \(\mathbb{Q}\) with that automorphism group? The proof here uses only fixed points and their multipliers and says nothing about points of higher period.
+\item Which of the ten groups in \cref{thm:main} are realized by postcritically finite non-polynomial degree-five rational maps defined over \(\mathbb{Q}\)? The maps in \cref{tab:witnesses} were chosen by their fixed points, and the proof does not follow critical orbits.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is required for the proofs. Figure~\ref{fig:julia} was computed by the included script \texttt{julia\_sets.py}. The source files and the compiled paper are at \url{https://github.com/yspennstate/automorphism-groups-quintic-rational-maps}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex, Claude (Anthropic), and Gemini (Google), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the degree-five non-polynomial automorphism classification in~\cite[Table~8]{hutz} was taken, and directed the work of the agents. Results known before this work are the classification of finite subgroups of \(\PGL_2(\mathbb{C})\)~\cite{sil}, the finiteness of \(\Aut(f)\)~\cite{fmv}, the holomorphic fixed-point formula~\cite{sil07}, the polynomial and low-degree rational automorphism classifications~\cite{milnor,fn,ghjsx}, the subgroup-locus classification and degree-five octahedral example of Miasnikov, Stout, and Williams~\cite{msw}, and the Dynabase status tables and degree-five realizations of \(D_6\) and \(S_4\)~\cite{hutz}, as cited; the complete ten-group classification in \cref{thm:main} and the explicit rational realizations with exact full-group proofs in \cref{prop:witnesses} are new. Over a hundred AI agents across OpenAI Codex, Claude (Anthropic), and Gemini (Google) developed proofs and prepared manuscripts in this research program at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. For the present paper an OpenAI Codex agent developed the complex exclusion proofs, the ten rational witnesses, and an initial finite-field verification; a second OpenAI Codex agent independently audited all proofs line by line, supplied the elementary finiteness proof in \cref{sec:complex}, and independently verified all ten witnesses by exact polynomial arithmetic and exhaustive \(720\)-permutation finite-field checks; and Gemini (Google) prepared the manuscript, independently verified all ten witnesses in exact symbolic arithmetic, and verified the citations against the published and preprint sources. A Claude (Anthropic) agent checked the proofs and the multipliers in \cref{tab:witnesses} again and made the final corrections to the text. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem[FMV15]{fmv}
+X.~Faber, M.~Manes, and B.~Viray,
+\emph{Computing conjugating sets and automorphism groups of rational functions},
+J.\ Algebra 423 (2015), 1161--1190. \url{https://doi.org/10.1016/j.jalgebra.2014.08.048}.
+
+\bibitem[FN97]{fn}
+M.~Fujimura and K.~Nishizawa,
+\emph{Moduli spaces and symmetry loci of polynomial maps},
+in \emph{Proceedings of the 1997 International Symposium on Symbolic and Algebraic Computation (ISSAC '97)},
+ACM, New York, 1997, pp.~342--348.
+
+\bibitem[GHJSX21]{ghjsx}
+B.~Gontmacher, B.~Hutz, G.~Jorgenson, S.~Srimani, and S.~Xu,
+\emph{Automorphism loci for degree 3 and degree 4 endomorphisms of the projective line},
+New York J.\ Math.\ 27 (2021), 1613--1702.
+
+\bibitem[Hut26]{hutz}
+B.~Hutz,
+\emph{Dynabase: A database of extreme examples in arithmetic dynamics},
+arXiv:2611.26727, 2026. \url{https://arxiv.org/abs/2611.26727}.
+
+\bibitem[MSW17]{msw}
+N.~Miasnikov, B.~Stout, and P.~Williams,
+\emph{Automorphism loci for the moduli space of rational maps},
+Acta Arith.\ 180 (2017), no.~3, 267--296. \url{https://doi.org/10.4064/aa8548-6-2017}; preprint \url{https://arxiv.org/abs/1408.5655}.
+
+\bibitem[Mil93]{milnor}
+J.~Milnor,
+\emph{Geometry and dynamics of quadratic rational maps},
+Experiment.\ Math.\ 2 (1993), no.~1, 37--83.
+
+\bibitem[Sil95]{sil}
+J.~H.~Silverman,
+\emph{The field of definition for dynamical systems on \(\PP^1\)},
+Compos.\ Math.\ 98 (1995), no.~3, 269--304.
+
+\bibitem[Sil07]{sil07}
+J.~H.~Silverman,
+\emph{The Arithmetic of Dynamical Systems},
+Graduate Texts in Mathematics, vol.~241, Springer, New York, 2007.
+
+\bibitem[MB1]{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: public description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$\mathbb{Q}, \overline{\mathbb{Q}}, \mathbb{C}, \PP^1$ & Rational numbers, their algebraic closure, complex numbers, and projective line & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:map_s1]{p.~\pageref*{nt:map_s1}}} \\
+$f, P, Q, z$ & Degree-five rational map $f=P/Q$ in affine coordinate $z$ with coprime $P,Q\in\mathbb{Q}[z]$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:map_s1]{p.~\pageref*{nt:map_s1}}} \\
+Non-polynomial map & Rational map not conjugate in $\PGL_2(\mathbb{C})$ (or $\PGL_2(\overline{\mathbb{Q}})$) to a polynomial & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:nonpoly_s1]{p.~\pageref*{nt:nonpoly_s1}}} \\
+$\PGL_2(\mathbb{C}), M, \Aut(f)$ & Group of complex M\"obius maps, element $M$, and full automorphism group $\Aut(f)$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:aut_s1]{p.~\pageref*{nt:aut_s1}}} \\
+$C_n, D_n, A_n, S_n$ & Cyclic group of order $n$, dihedral group of order $2n$, alternating and symmetric groups & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:main}, \mbox{\hyperref[nt:grps_s1]{p.~\pageref*{nt:grps_s1}}} \\
+$n, \zeta_n$ & Automorphism order $n$ and primitive $n$-th root of unity $\zeta_n$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:orders}, \mbox{\hyperref[nt:zeta_s2]{p.~\pageref*{nt:zeta_s2}}} \\
+$B, \infty$ & Pair $B=\{0,\infty\}$ of fixed points of the normalized rotation sending $z$ to $\zeta_n z$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:orders}, \mbox{\hyperref[nt:B_s2]{p.~\pageref*{nt:B_s2}}} \\
+$a$ (coefficient) & Nonzero coefficient in $a/z^5$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:orders}, \mbox{\hyperref[nt:a_s2]{p.~\pageref*{nt:a_s2}}} \\
+$a$ (point) & Finite fixed point of $f$ & \mbox{\cref{sec:complex}} & Sec.~2, \mbox{\hyperref[nt:mult_s2]{p.~\pageref*{nt:mult_s2}}} \\
+$\mathcal{M}_d$ & Moduli space of rational maps of degree $d$ & \mbox{\cref{sec:intro}} & Sec.~1, \mbox{\hyperref[nt:Md_s1]{p.~\pageref*{nt:Md_s1}}} \\
+$d$ & Degree of a rational map & \mbox{\cref{sec:complex}} & Sec.~2, \mbox{\hyperref[nt:d_s2]{p.~\pageref*{nt:d_s2}}} \\
+$p$, $f^{\circ p}$ & A large prime and the $p$-th iterate of $f$ & \mbox{\cref{sec:complex}} & Sec.~2, \mbox{\hyperref[nt:p_s2]{p.~\pageref*{nt:p_s2}}} \\
+$\alpha, \beta$ & Coefficients of an affine transformation & \mbox{\cref{sec:complex}} & Sec.~2, \mbox{\hyperref[nt:ab_s2]{p.~\pageref*{nt:ab_s2}}} \\
+$w$ & Local coordinate $1/z$ at $\infty$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:orders}, \mbox{\hyperref[nt:w_s2]{p.~\pageref*{nt:w_s2}}} \\
+$k$ & Scaling or inversion parameter $k\in\mathbb{C}^\times$ in $kz$ or $k/z$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:orders}, \mbox{\hyperref[nt:k_s2]{p.~\pageref*{nt:k_s2}}} \\
+$[X:Y], P_h, Q_h$ & Homogeneous coordinates on $\PP^1$ and coprime degree-five lifts $P_h,Q_h$ of $P,Q$ & \mbox{\cref{sec:complex}} & Sec.~2, \mbox{\hyperref[nt:hom_s2]{p.~\pageref*{nt:hom_s2}}} \\
+Fixed-point multiplier / class & Derivative $\lambda=f'(a)$ at fixed $a$ (or $g'(0)$ at $\infty$) and set of fixed points with multiplier $\lambda$ & \mbox{\cref{sec:complex}} & Sec.~2, \mbox{\hyperref[nt:mult_s2]{p.~\pageref*{nt:mult_s2}}} \\
+$s(z)$ & Unique octahedral quintic representative $(z^5-5z)/(1-5z^4)$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:tetrahedral}, \mbox{\hyperref[nt:s_s2]{p.~\pageref*{nt:s_s2}}} \\
+$V_4, E, i$ & Normal Klein four subgroup $V_4$ of $A_4$, involution-fixed set $E=\{0,\infty,\pm 1,\pm i\}$, unit $i$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:tetrahedral}, \mbox{\hyperref[nt:E_s2]{p.~\pageref*{nt:E_s2}}} \\
+$W(z)$ & Monic affine fixed-point polynomial $P(z)-zQ(z)$ in the rigidity proof & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:tetrahedral}, \mbox{\hyperref[nt:W_s2]{p.~\pageref*{nt:W_s2}}} \\
+$j, a_1,\ldots,a_5$, $a_j, \lambda_1,\ldots,\lambda_5$, $\lambda_j, \lambda, \lambda_\infty$ & Index $j$, finite fixed points $a_1,\ldots,a_5$, multipliers $\lambda_1,\ldots,\lambda_5,\lambda_\infty$, and common multiplier $\lambda$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:tetrahedral}, \mbox{\hyperref[nt:aj_s2]{p.~\pageref*{nt:aj_s2}}} \\
+$q_4$ & Coefficient of $z^4$ in the denominator polynomial $Q(z)$ & \mbox{\cref{sec:complex}} & Lem.~\ref*{lem:tetrahedral}, \mbox{\hyperref[nt:q4_s2]{p.~\pageref*{nt:q4_s2}}} \\
+$W_0(z)$ & Auxiliary quintic polynomial $z(z^2-1)(z^2-4)$ used in the $C_1,C_2$ witnesses & \mbox{\cref{sec:rational}} & Sec.~3, \mbox{\hyperref[nt:W0_s3]{p.~\pageref*{nt:W0_s3}}} \\
+$m, b$ & Exponent $m$ and constant $b$ in the fixed-point locus shorthand $z^m=b:\lambda$ & \mbox{\cref{sec:rational}} & Sec.~3, \mbox{\hyperref[nt:mb_s3]{p.~\pageref*{nt:mb_s3}}} \\
+\end{longtable}
+\end{document}
